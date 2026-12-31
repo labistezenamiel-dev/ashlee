@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Ashlee — January 3</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Lora, IBM Plex Mono, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Setup
+       ========================================================================== */
+    :root {
+      --plum-deep: #2c1e38;
+      --plum-muted: #463257;
+      --plum-soft: #634d75;
+      --lilac-accent: #8e70a6;
+      --lilac-mist: #bfa8d1;
+      --lilac-line: rgba(142, 112, 166, 0.24);
+      --lilac-line-strong: rgba(70, 50, 87, 0.18);
+      --bg-base: #f9f6fb;
+      --bg-tint: #f1ebf6;
+      --paper-surface: #fcfafe;
+      --polaroid-frame: #fffefe;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-hand: 'Caveat', cursive;
+
+      --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-paper:
+        0 20px 60px rgba(44, 30, 56, 0.05),
+        0 2px 10px rgba(44, 30, 56, 0.03);
+      --shadow-polaroid:
+        0 10px 28px rgba(44, 30, 56, 0.08),
+        0 2px 6px rgba(44, 30, 56, 0.05);
+      --shadow-polaroid-hover:
+        0 22px 44px rgba(44, 30, 56, 0.13),
+        0 6px 14px rgba(44, 30, 56, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--plum-deep);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(191, 168, 209, 0.22) 0%, transparent 68%),
+        radial-gradient(ellipse 70% 50% at 85% 42%, rgba(142, 112, 166, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 12% 78%, rgba(191, 168, 209, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, var(--bg-base) 0%, var(--bg-tint) 52%, var(--bg-base) 100%);
+      color: var(--plum-deep);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle paper grain overlay using inline SVG turbulence */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+    }
+
+    ::selection {
+      background: rgba(191, 168, 209, 0.45);
+      color: var(--plum-deep);
+    }
+
+    /* Subtle top navigation hairline */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.35rem clamp(1.25rem, 4vw, 3rem);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      pointer-events: none;
+      transition: background-color 0.5s var(--ease-gentle), backdrop-filter 0.5s var(--ease-gentle);
+    }
+
+    .top-nav a,
+    .top-nav .nav-mark {
+      pointer-events: auto;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .top-nav .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .top-nav a {
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .top-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--lilac-accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-gentle);
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: var(--plum-deep);
+      outline: none;
+    }
+
+    .top-nav a:hover::after,
+    .top-nav a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .top-nav.is-scrolled {
+      background: rgba(249, 246, 251, 0.78);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--lilac-line);
+    }
+
+    /* ==========================================================================
+       Section 1: Intimate Opening / Hero
+       ========================================================================== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4.5rem;
+      position: relative;
+    }
+
+    .hero-tulip {
+      width: clamp(92px, 12vw, 126px);
+      height: auto;
+      margin-bottom: 2.1rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroReveal 1.3s var(--ease-gentle) 0.15s forwards;
+    }
+
+    .hero-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--lilac-accent);
+      margin: 0 0 1.35rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: heroReveal 1.2s var(--ease-gentle) 0.35s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 8.2vw, 5.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--plum-deep);
+      margin: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroReveal 1.35s var(--ease-gentle) 0.55s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--plum-muted);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 400;
+      color: var(--plum-soft);
+      max-width: 34ch;
+      margin: 1.5rem auto 0;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroReveal 1.3s var(--ease-gentle) 0.8s forwards;
+    }
+
+    .hero-rule {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(180deg, var(--lilac-accent), transparent);
+      margin: 3.4rem auto 0;
+      opacity: 0;
+      animation: heroReveal 1.3s var(--ease-gentle) 1.05s forwards;
+    }
+
+    .hero-scroll-link {
+      margin-top: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      text-decoration: none;
+      opacity: 0;
+      animation: heroReveal 1.3s var(--ease-gentle) 1.2s forwards;
+      transition: color 0.3s ease;
+    }
+
+    .hero-scroll-link:hover {
+      color: var(--plum-deep);
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reveal utility for scroll sections */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.95s var(--ease-gentle), transform 0.95s var(--ease-gentle);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Shared section eyebrow & header */
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lilac-accent);
+      margin: 0 0 0.85rem;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      letter-spacing: -0.01em;
+      color: var(--plum-deep);
+      margin: 0;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--plum-muted);
+    }
+
+    /* ==========================================================================
+       Section 2: The Long Letter (Stationery Aesthetic)
+       ========================================================================== */
+    .letter-section {
+      padding: clamp(4.5rem, 9vw, 8rem) 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .letter-header {
+      margin-bottom: 3rem;
+    }
+
+    .stationery {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--paper-surface);
+      background-image:
+        linear-gradient(180deg, rgba(241, 235, 246, 0.35) 0%, transparent 18%, transparent 82%, rgba(241, 235, 246, 0.28) 100%);
+      border: 1px solid var(--lilac-line-strong);
+      outline: 1px solid rgba(191, 168, 209, 0.25);
+      outline-offset: -10px;
+      box-shadow: var(--shadow-paper);
+      padding: clamp(2.5rem, 7vw, 5.25rem) clamp(1.75rem, 7vw, 5rem);
+      position: relative;
+    }
+
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--lilac-line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+    }
+
+    .letter-body {
+      max-width: 62ch;
+      margin: 0 auto;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 1.35vw, 1.075rem);
+      line-height: 1.9;
+      color: var(--plum-deep);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      color: var(--plum-muted);
+      margin: 0 0 2rem;
+    }
+
+    .letter-body p {
+      margin: 0 0 1.65rem;
+    }
+
+    /* Editorial drop cap on the opening paragraph */
+    .letter-body p.has-dropcap::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 3.9rem;
+      line-height: 0.82;
+      padding-right: 0.55rem;
+      padding-top: 0.18rem;
+      color: var(--plum-muted);
+      font-weight: 400;
+    }
+
+    .letter-signoff {
+      margin-top: 3rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--lilac-line);
+      max-width: 62ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .letter-signoff .closing-line {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--plum-soft);
+      margin: 0 0 0.4rem;
+    }
+
+    .letter-signoff .signature {
+      font-family: var(--font-hand);
+      font-size: 2.35rem;
+      color: var(--plum-deep);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .letter-edit-note {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--lilac-accent);
+      text-align: center;
+      max-width: 56ch;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       Section 3: Ashlee's Polaroid Gallery
+       ========================================================================== */
+    .gallery-section {
+      padding: clamp(4.5rem, 9vw, 8.5rem) clamp(1.25rem, 4vw, 3rem);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      margin-bottom: clamp(3rem, 6vw, 4.75rem);
+      text-align: center;
+    }
+
+    .gallery-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--plum-soft);
+      margin: 0.85rem auto 0;
+      max-width: 42ch;
+      line-height: 1.5;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.35rem, 2.5vw, 2.2rem);
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 680px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 310px;
+      }
+    }
+
+    .polaroid-card {
+      background: var(--polaroid-frame);
+      padding: 13px 13px 18px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1px solid rgba(70, 50, 87, 0.06);
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg));
+      transition:
+        transform 0.55s var(--ease-gentle),
+        box-shadow 0.55s var(--ease-gentle);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      appearance: none;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      position: relative;
+    }
+
+    /* Slight vertical stagger on desktop for organic, hand-laid feel */
+    @media (min-width: 1025px) {
+      .polaroid-card:nth-child(even) {
+        margin-top: 1.6rem;
+      }
+    }
+
+    .polaroid-card:hover,
+    .polaroid-card:focus-visible {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-polaroid-hover);
+      z-index: 10;
+      outline: none;
+    }
+
+    .polaroid-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--bg-tint);
+      position: relative;
+    }
+
+    .polaroid-photo-wrap img,
+    .polaroid-photo-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-chin {
+      padding: 14px 4px 2px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      font-size: 1.38rem;
+      line-height: 1.15;
+      color: var(--plum-deep);
+      margin: 0;
+    }
+
+    .polaroid-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lilac-accent);
+    }
+
+    /* ==========================================================================
+       Section 4: Lightbox Overlay
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(29, 19, 38, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-gentle), visibility 0.4s var(--ease-gentle);
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-stage {
+      background: var(--polaroid-frame);
+      padding: 16px 16px 26px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.38);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.45s var(--ease-gentle);
+      position: relative;
+    }
+
+    .lightbox.is-open .lightbox-stage {
+      transform: translateY(0) scale(1);
+    }
+
+    .lightbox-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--bg-tint);
+    }
+
+    .lightbox-media img,
+    .lightbox-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-details {
+      padding: 18px 6px 0;
+      text-align: center;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-hand);
+      font-size: 1.75rem;
+      color: var(--plum-deep);
+      margin: 0 0 0.45rem;
+      line-height: 1.2;
+    }
+
+    .lightbox-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lilac-accent);
+      margin: 0;
+    }
+
+    .lightbox-controls {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .lb-btn {
+      pointer-events: auto;
+      position: fixed;
+      background: rgba(249, 246, 251, 0.1);
+      border: 1px solid rgba(249, 246, 251, 0.25);
+      color: #f9f6fb;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lb-btn:hover,
+    .lb-btn:focus-visible {
+      background: rgba(249, 246, 251, 0.2);
+      border-color: rgba(249, 246, 251, 0.55);
+      outline: none;
+    }
+
+    .lb-close {
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .lb-prev {
+      top: 50%;
+      left: 1.5rem;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      top: 50%;
+      right: 1.5rem;
+      transform: translateY(-50%);
+    }
+
+    @media (max-width: 640px) {
+      .lb-prev,
+      .lb-next {
+        top: auto;
+        bottom: 1.5rem;
+        transform: none;
+      }
+      .lb-prev { left: 1.25rem; }
+      .lb-next { right: 1.25rem; }
+    }
+
+    /* ==========================================================================
+       Section 5: Quiet Closing
+       ========================================================================== */
+    .closing {
+      padding: clamp(5rem, 10vw, 8.5rem) 1.5rem 5.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .closing-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--lilac-line-strong);
+      margin-bottom: 3.25rem;
+    }
+
+    .closing-tulip {
+      width: 44px;
+      height: auto;
+      margin-bottom: 1.65rem;
+      opacity: 0.85;
+    }
+
+    .closing-note {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      color: var(--plum-muted);
+      max-width: 30ch;
+      line-height: 1.5;
+      margin: 0 0 1.4rem;
+    }
+
+    .closing-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--lilac-accent);
+      margin: 0;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal,
+      .hero-tulip,
+      .hero-date,
+      .hero-title,
+      .hero-subtitle,
+      .hero-rule,
+      .hero-scroll-link {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Quiet Fixed Navigation -->
+  <nav class="top-nav" id="topNav" aria-label="Primary">
+    <span class="nav-mark">January 3</span>
+    <div class="nav-links">
+      <a href="#letter">The Letter</a>
+      <a href="#polaroids">Polaroids</a>
+    </div>
+  </nav>
+
+  <!-- Section 1: Intimate Opening / Hero -->
+  <header class="hero" id="top">
+    <!-- Minimalist line-art SVG illustration of purple tulips -->
+    <svg class="hero-tulip" viewBox="0 0 140 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Center tulip stem & leaf -->
+      <path d="M70 142 C69 112, 71 84, 70 52" stroke="#634d75" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M69 124 C56 108, 49 88, 55 70 C62 84, 66 104, 69 124Z" fill="#e8dff0" fill-opacity="0.6" stroke="#634d75" stroke-width="1.05" stroke-linejoin="round"/>
+      <path d="M71 116 C83 102, 92 84, 86 68 C78 81, 74 98, 71 116Z" fill="#dfd2ea" fill-opacity="0.5" stroke="#634d75" stroke-width="1.05" stroke-linejoin="round"/>
+      <!-- Center tulip bloom -->
+      <path d="M70 54 C56 54, 51 39, 55 24 C61 30, 66 36, 70 43 C74 36, 79 30, 85 24 C89 39, 84 54, 70 54Z" fill="#bfa8d1" fill-opacity="0.45" stroke="#463257" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M61 28 C64 20, 68 15, 70 12 C72 15, 76 20, 79 28" stroke="#463257" stroke-width="1.15" stroke-linecap="round"/>
+
+      <!-- Left tulip stem & bloom -->
+      <path d="M66 142 C58 118, 46 92, 39 66" stroke="#8e70a6" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M39 68 C29 66, 25 55, 29 44 C34 49, 37 54, 40 59 C43 53, 47 48, 52 44 C54 55, 50 67, 39 68Z" fill="#bfa8d1" fill-opacity="0.32" stroke="#634d75" stroke-width="1.1" stroke-linejoin="round"/>
+
+      <!-- Right tulip stem & bloom -->
+      <path d="M74 142 C82 119, 94 94, 102 70" stroke="#8e70a6" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M102 72 C92 70, 88 59, 92 48 C96 53, 99 58, 102 63 C105 57, 109 52, 114 48 C116 59, 112 71, 102 72Z" fill="#bfa8d1" fill-opacity="0.32" stroke="#634d75" stroke-width="1.1" stroke-linejoin="round"/>
+
+      <!-- Quiet ribbon tie -->
+      <path d="M61 128 C67 125, 73 125, 79 128" stroke="#463257" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+
+    <p class="hero-date">January 3 &mdash; A Keepsake</p>
+    <h1 class="hero-title">Happy Birthday, <em>Ashlee</em></h1>
+    <p class="hero-subtitle">A quiet place kept for the words I wanted you to hold onto, and the moments that stay with me.</p>
+
+    <div class="hero-rule" aria-hidden="true"></div>
+    <a href="#letter" class="hero-scroll-link">Read the letter</a>
+  </header>
+
+  <main>
+    <!-- Section 2: The Long Letter -->
+    <section class="letter-section" id="letter" aria-labelledby="letterHeading">
+      <div class="letter-header reveal">
+        <p class="section-eyebrow">Part One</p>
+        <h2 class="section-heading" id="letterHeading">A Letter for <em>You</em></h2>
+      </div>
+
+      <article class="stationery reveal">
+        <div class="letter-meta">
+          <span>Written for January 3</span>
+          <span>For Ashlee</span>
+        </div>
+
+        <div class="letter-body">
+          <p class="letter-salutation">My dearest Ashlee,</p>
+
+          <p class="has-dropcap">
+            Ssoooo, you're 18 na ha? Happy legality Ash HAHAHAHA. To be completely honest Ash sa, I wasn't supposed to make you this Ash kay you know the circumstance na. I know na dapat unta I should keep my distance from you na and not bother you anymore, which gi try nako, pero dili gyud ko patulogon sa ako konsensiya Ash. Like, bisag unsaon pa nako ug try ug avoid nimo, naa gihapon ka either out of nowhere or mokalit nalang kag supot HAHAHA. Letseee HAHAHAH pero anyways, since naa naman ari, ako nalang himuan kag gift hehe.
+          </p>
+
+          <p>
+            I am here to greet you a very very happy birthday Ash, with me praying that you will achieve everything you have ever hoped and prayed for and that every one of your dreams will come true. Now, I know na I'm probably the last person you want to hear this message from pero I still hope you appreciate this small message and greeting Ash. Taking this time as well, I'm still shocked na mag tagad ta or we acknowledge each other online and in-person still kay I was already expecting you to block me a long time ago Ash pero thankfully wala pa so maka send pako ug mga gifts hehehe. Of course, if you do decide to block me, I respect that Ash, I really do.
+          </p>
+
+          <p>
+            Yeahhh soooo, mao rato hehehe. Out of everything I said here Ash, I truly mean every compliment, every wish and every prayer I make for you. Unta dili ka mag bag-o, tanan good things about nimo kay naa ra gihapon, ug puhon if magkita napud ta, I hope dili ko nimo i-ignore Ms. Future Flight Attendant.
+          </p>
+
+        </div>
+
+        <div class="letter-signoff">
+          <p class="closing-line">With all my respect and love, today and always,</p>
+          <p class="signature">Zen.</p>
+        </div>
+      </article>
+
+      <p class="letter-edit-note reveal">
+        Here is another surprise Ash hehehe. Hope you like it.
+      </p>
+    </section>
+
+    <!-- Section 3: Ashlee's Polaroid Gallery -->
+    <section class="gallery-section" id="polaroids" aria-labelledby="galleryHeading">
+      <div class="gallery-header reveal">
+        <p class="section-eyebrow">Part Two</p>
+        <h2 class="section-heading" id="galleryHeading">Your <em>Polaroids</em></h2>
+        <p class="gallery-sub">Eight photocards, for Nicole.</p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Section 4: Quiet Closing -->
+  <footer class="closing reveal">
+    <div class="closing-divider" aria-hidden="true"></div>
+    <svg class="closing-tulip" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M32 70 C31 54, 33 41, 32 28" stroke="#634d75" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M32 58 C24 49, 21 39, 24 30 C28 38, 30 48, 32 58Z" fill="#e8dff0" fill-opacity="0.7" stroke="#634d75" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M32 29 C23 29, 20 20, 23 11 C27 15, 30 19, 32 23 C34 19, 37 15, 41 11 C44 20, 41 29, 32 29Z" fill="#bfa8d1" fill-opacity="0.45" stroke="#463257" stroke-width="1.15" stroke-linejoin="round"/>
+    </svg>
+    <p class="closing-note">Here is to every January 3 that has passed, and every year still waiting for you Ash.</p>
+    <p class="closing-date">Happy Birthday again Ashlee.</p>
+  </footer>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="lightbox-controls">
+      <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photograph">Close</button>
+      <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photograph">Prev</button>
+      <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photograph">Next</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-details">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <p class="lightbox-date" id="lightboxDate"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Editable Polaroid Data Array
+       To use your real photos:
+       1. Place your images in assets/polaroids/1.jpg through 8.jpg
+       2. Replace each `src: ""` with `src: "assets/polaroids/1.jpg"` (etc.)
+       3. Update the captions and dates to match each memory.
+       ========================================================================== */
+    const polaroids = [
+      {
+        src: "assets/polaroids/1.jpg",
+        caption: "I like your style",
+        date: "Jan 03",
+        index: "01",
+        tilt: -2.4,
+        art: "horizon"
+      },
+      {
+        src: "assets/polaroids/2.jpg",
+        caption: "You look so pretty here",
+        date: "Mar 14",
+        index: "02",
+        tilt: 1.9,
+        art: "moon"
+      },
+      {
+        src: "assets/polaroids/3.jpg",
+        caption: "Gorgeous...",
+        date: "May 22",
+        index: "03",
+        tilt: -1.6,
+        art: "tulip"
+      },
+      {
+        src: "assets/polaroids/4.jpg",
+        caption: "Still the best dancer I have ever seen",
+        date: "Jul 09",
+        index: "04",
+        tilt: 2.6,
+        art: "hills"
+      },
+      {
+        src: "assets/polaroids/5.jpg",
+        caption: "That beautiful smile you have",
+        date: "Aug 18",
+        index: "05",
+        tilt: 1.4,
+        art: "ripples"
+      },
+      {
+        src: "assets/polaroids/6.jpg",
+        caption: "Still with that beautiful smile",
+        date: "Oct 04",
+        index: "06",
+        tilt: -2.8,
+        art: "window"
+      },
+      {
+        src: "assets/polaroids/7.jpg",
+        caption: "The most beautiful girl here",
+        date: "Nov 27",
+        index: "07",
+        tilt: 2.1,
+        art: "stars"
+      },
+      {
+        src: "assets/polaroids/8.jpg",
+        caption: "Damn, that's beauty right there",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/14.jpg",
+        caption: "Such a cute smile",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/11.jpg",
+        caption: "Naay cutie sa beach",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/18.jpg",
+        caption: "Dancer na, singer pa",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/12.jpg",
+        caption: "That smile man...",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/17.jpg",
+        caption: "Cute bataa",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/13.jpg",
+        caption: "I love the view here",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/15.jpg",
+        caption: "I also love this view",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+
+      {
+        src: "assets/polaroids/16.jpg",
+        caption: "Cutieee patotieee",
+        date: "Dec 30",
+        index: "08",
+        tilt: -1.5,
+        art: "arch"
+      },
+    ];
+
+    
+
+    /* Minimalist twilight & lavender SVG artwork used while src is empty */
+    function getPlaceholderArt(type) {
+      const variants = {
+        horizon: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfd3ea"/>
+                <stop offset="55%" stop-color="#cbb8dc"/>
+                <stop offset="100%" stop-color="#8e70a6"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="300" fill="url(#g1)"/>
+            <circle cx="150" cy="148" r="38" fill="#f9f6fb" fill-opacity="0.7"/>
+            <path d="M0 198 Q75 180 150 196 T300 188 V300 H0 Z" fill="#463257" fill-opacity="0.28"/>
+            <path d="M0 226 Q90 212 180 228 T300 220 V300 H0 Z" fill="#2c1e38" fill-opacity="0.34"/>
+          </svg>`,
+        moon: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#463257"/>
+                <stop offset="60%" stop-color="#765a8e"/>
+                <stop offset="100%" stop-color="#bfa8d1"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="300" fill="url(#g2)"/>
+            <circle cx="192" cy="98" r="34" fill="#f9f6fb" fill-opacity="0.9"/>
+            <circle cx="204" cy="90" r="30" fill="#684e7f"/>
+            <circle cx="88" cy="74" r="1.8" fill="#f9f6fb" fill-opacity="0.8"/>
+            <circle cx="118" cy="112" r="1.4" fill="#f9f6fb" fill-opacity="0.6"/>
+            <circle cx="72" cy="140" r="1.5" fill="#f9f6fb" fill-opacity="0.5"/>
+            <path d="M0 232 Q120 202 300 242 V300 H0 Z" fill="#2c1e38" fill-opacity="0.45"/>
+          </svg>`,
+        tulip: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="300" height="300" fill="#eee6f4"/>
+            <path d="M150 260 C148 210 152 170 150 124" stroke="#634d75" stroke-width="2" fill="none"/>
+            <path d="M148 228 C122 204 110 174 118 148 C132 168 142 198 148 228Z" fill="#d3c0e2" stroke="#634d75" stroke-width="1.5"/>
+            <path d="M152 216 C176 196 190 168 182 146 C168 166 158 190 152 216Z" fill="#c7b1d9" stroke="#634d75" stroke-width="1.5"/>
+            <path d="M150 126 C128 126 122 100 128 76 C137 86 144 96 150 108 C156 96 163 86 172 76 C178 100 172 126 150 126Z" fill="#a88dc0" fill-opacity="0.7" stroke="#463257" stroke-width="1.8"/>
+          </svg>`,
+        hills: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2ebf7"/>
+                <stop offset="100%" stop-color="#c9b4da"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="300" fill="url(#g4)"/>
+            <path d="M-10 210 Q80 140 175 190 T310 170 V310 H-10 Z" fill="#9a7db2" fill-opacity="0.5"/>
+            <path d="M-10 240 Q110 190 210 232 T310 216 V310 H-10 Z" fill="#634d75" fill-opacity="0.55"/>
+            <path d="M-10 268 Q130 240 310 264 V310 H-10 Z" fill="#2c1e38" fill-opacity="0.45"/>
+          </svg>`,
+        ripples: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="300" height="300" fill="#e5d9ee"/>
+            <ellipse cx="150" cy="150" rx="112" ry="112" fill="none" stroke="#8e70a6" stroke-opacity="0.3" stroke-width="1.2"/>
+            <ellipse cx="150" cy="150" rx="82" ry="82" fill="none" stroke="#634d75" stroke-opacity="0.38" stroke-width="1.2"/>
+            <ellipse cx="150" cy="150" rx="52" ry="52" fill="#bfa8d1" fill-opacity="0.35" stroke="#463257" stroke-opacity="0.45" stroke-width="1.2"/>
+            <circle cx="150" cy="150" r="10" fill="#463257" fill-opacity="0.55"/>
+          </svg>`,
+        window: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="300" height="300" fill="#d9c9e6"/>
+            <rect x="74" y="48" width="152" height="204" rx="76" fill="#f5eff9" stroke="#634d75" stroke-opacity="0.4" stroke-width="1.5"/>
+            <line x1="150" y1="48" x2="150" y2="252" stroke="#8e70a6" stroke-opacity="0.35" stroke-width="1.2"/>
+            <line x1="74" y1="156" x2="226" y2="156" stroke="#8e70a6" stroke-opacity="0.35" stroke-width="1.2"/>
+            <circle cx="122" cy="112" r="18" fill="#cbb7dc" fill-opacity="0.55"/>
+          </svg>`,
+        stars: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g7" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c1e38"/>
+                <stop offset="100%" stop-color="#6b5182"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="300" fill="url(#g7)"/>
+            <circle cx="62" cy="70" r="2" fill="#f9f6fb" fill-opacity="0.85"/>
+            <circle cx="128" cy="54" r="1.4" fill="#f9f6fb" fill-opacity="0.65"/>
+            <circle cx="212" cy="84" r="2.2" fill="#f9f6fb" fill-opacity="0.8"/>
+            <circle cx="242" cy="146" r="1.5" fill="#f9f6fb" fill-opacity="0.6"/>
+            <circle cx="92" cy="162" r="1.6" fill="#f9f6fb" fill-opacity="0.7"/>
+            <circle cx="176" cy="198" r="1.3" fill="#f9f6fb" fill-opacity="0.55"/>
+            <path d="M150 96 L154 114 L172 118 L154 122 L150 140 L146 122 L128 118 L146 114 Z" fill="#f9f6fb" fill-opacity="0.85"/>
+          </svg>`,
+        arch: `
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="300" height="300" fill="#ece3f3"/>
+            <path d="M62 272 V146 C62 96 101 58 150 58 C199 58 238 96 238 146 V272" fill="#cdb9dd" fill-opacity="0.45" stroke="#634d75" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M96 272 V158 C96 126 120 102 150 102 C180 102 204 126 204 158 V272" fill="#8e70a6" fill-opacity="0.32"/>
+            <circle cx="150" cy="186" r="26" fill="#f9f6fb" fill-opacity="0.6"/>
+          </svg>`
+      };
+      return variants[type] || variants.horizon;
+    }
+
+    function renderMediaHTML(item) {
+      if (item.src && item.src.trim() !== "") {
+        return `<img src="${item.src}" alt="${item.caption}" loading="lazy">`;
+      }
+      return getPlaceholderArt(item.art);
+    }
+
+    /* Render Polaroid Grid */
+    const gridEl = document.getElementById("polaroidGrid");
+    polaroids.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "polaroid-card reveal";
+      btn.style.setProperty("--tilt", `${item.tilt}deg`);
+      btn.style.transitionDelay = `${(idx % 4) * 75}ms`;
+      btn.setAttribute("aria-label", `Open photograph ${item.index}: ${item.caption}`);
+      btn.innerHTML = `
+        <div class="polaroid-photo-wrap">${renderMediaHTML(item)}</div>
+        <div class="polaroid-chin">
+          <p class="polaroid-caption">${item.caption}</p>
+          <div class="polaroid-meta">
+            <span>${item.date}</span>
+            <span>No. ${item.index}</span>
+          </div>
+        </div>
+      `;
+      btn.addEventListener("click", () => openLightbox(idx));
+      gridEl.appendChild(btn);
+    });
+
+    /* Lightbox State & Controls */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxMedia = document.getElementById("lightboxMedia");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxDate = document.getElementById("lightboxDate");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    let activeIndex = 0;
+
+    function updateLightboxContent() {
+      const item = polaroids[activeIndex];
+      lightboxMedia.innerHTML = renderMediaHTML(item);
+      lightboxCaption.textContent = item.caption;
+      lightboxDate.textContent = `${item.date}  /  No. ${item.index}`;
+    }
+
+    function openLightbox(index) {
+      activeIndex = index;
+      updateLightboxContent();
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      activeIndex = (activeIndex + delta + polaroids.length) % polaroids.length;
+      updateLightboxContent();
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => stepLightbox(-1));
+    lbNext.addEventListener("click", () => stepLightbox(1));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    /* Subtle navigation backdrop on scroll */
+    const topNav = document.getElementById("topNav");
+    window.addEventListener("scroll", () => {
+      topNav.classList.toggle("is-scrolled", window.scrollY > 40);
+    }, { passive: true });
+
+    /* Smooth scroll reveals via IntersectionObserver */
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
